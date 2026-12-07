@@ -1,0 +1,74 @@
+@import 'tailwind-preset-mantine';
+
+@import '@mantine/core/styles.css';
+@import '@mantine/notifications/styles.css';
+@import '@mantine/charts/styles.css';
+@import '@mantine/dropzone/styles.css';
+@import '@mantine/dates/styles.css';
+*/
+/* @import '@mantine/tiptap/styles.css'; */
+/* @import "tailwindcss"; */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}
+
+@theme {
+  --color-primary: var(--mantine-color-primaryColor-6);
+  --color-primary-0: var(--mantine-color-primaryColor-0);
+  --color-primary-3: var(--mantine-color-primaryColor-3);
+  --color-primary-9: var(--mantine-color-primaryColor-9);
+
+  --color-secondary: var(--mantine-color-secondaryColor-9);
+  --color-secondary-0: var(--mantine-color-secondaryColor-0);
+  --color-secondary-3: var(--mantine-color-secondaryColor-3);
+  --color-secondary-6: var(--mantine-color-secondaryColor-6);
+
+  --color-success: var(--mantine-color-success-9);
+  --color-success-0: var(--mantine-color-success-0);
+  --color-success-3: var(--mantine-color-success-3);
+  --color-success-6: var(--mantine-color-success-6);
+
+  --color-warning: var(--mantine-color-warning-6);
+  --color-warning-0: var(--mantine-color-warning-0);
+  --color-warning-3: var(--mantine-color-warning-3);
+  --color-warning-9: var(--mantine-color-warning-9);
+
+  --color-error: var(--mantine-color-error-6);
+  --color-error-0: var(--mantine-color-error-0);
+  --color-error-3: var(--mantine-color-error-3);
+  --color-error-9: var(--mantine-color-error-9);
+
+  --color-accent: var(--mantine-color-accent-8);
+  --color-accent-0: var(--mantine-color-accent-0);
+  --color-accent-3: var(--mantine-color-accent-3);
+  --color-accent-6: var(--mantine-color-accent-6);
+
+  --color-background: var(--mantine-color-background-0);
+  --color-background-3: var(--mantine-color-background-3);
+  --color-background-6: var(--mantine-color-background-6);
+  --color-background-9: var(--mantine-color-background-9);
+
+  --color-soft-blue: var(--mantine-color-softBlue-3);
+  --color-soft-blue-0: var(--mantine-color-softBlue-0);
+  --color-soft-blue-6: var(--mantine-color-softBlue-6);
+  --color-soft-blue-9: var(--mantine-color-softBlue-9);
+}
+
+@layer components {
+  .text-smx {
+    font-size: 12px;
+    line-height: 16px;
+  }
+}
