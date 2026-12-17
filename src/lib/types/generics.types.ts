@@ -15,7 +15,7 @@ export type TFormFieldType =
   | 'file'
   | 'switch'
   | 'url'
-  | 'list'
+  | 'custom'
   | 'mask'
   | 'currency-range'
   | 'rich-text'
@@ -63,4 +63,22 @@ export type CtMenuItem = {
   disabled?: boolean
   color?: MantineColor
   hidden?: boolean
+}
+
+export type CtActionPopoverOption = {
+  label: string
+  action: () => void
+  color: MantineColor
+  icon?: Icon
+  hidden?: boolean
+}
+
+export type CtTabs = {
+  label: string
+  value: string
+  icon?: Icon
+  disabled?: boolean
+  color?: MantineColor
+  value2?: number
+  color2?: MantineColor
 }

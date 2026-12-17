@@ -1,9 +1,10 @@
 export { default as CtTextInput } from './CtTextInput'
 export { default as CtPasswordInput } from './CtPasswordInput'
 export { default as CtCheckbox } from './CtCheckbox'
+export { default as CtSelectInput } from './CtSelectInput'
+export { default as CtTextArea } from './CtTextArea'
 
-/*export { default as CtSelectInput } from './CtSelectInput' 
-export { default as CtNumberInput } from './CtNumberInput'
+/*export { default as CtNumberInput } from './CtNumberInput'
 export { default as CtTextArea } from './CtTextArea'
 export { default as CtMultiSelect } from './CtMultiSelect' */
 export { default as CtDateInput } from './CtDateInput'

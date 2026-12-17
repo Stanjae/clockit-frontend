@@ -1,13 +1,14 @@
 import {
   CtCheckbox,
   CtPasswordInput,
+  CtSelectInput,
+  CtTextArea,
   /*   TamsDateInput,
   TamsDatePickerInput,
   TamsDropzone,
   TamsMaskInput,
   TamsMultiSelect,
   TamsNumberInput,
-  TamsSelectInput,
   TamsSwitchInput,
   TamsTextArea, */
   CtTextInput,
@@ -23,6 +24,7 @@ import type { UseFormReturnType } from '@mantine/form'
   TamsUrlInput,
 } from '../inputs' */
 import type { FileWithPath } from '@mantine/dropzone'
+import { CtPhoneInput } from '../inputs'
 
 type Props<T, TTransform = (values: T) => T> = {
   fields: CtBy2ColsFormField[]
@@ -102,26 +104,81 @@ const CtPlainFormLayout = <T, TTransform = (values: T) => T>({
             </Grid.Col>
           )
         }
-        /*                 if (subField.type == 'select') {
-                  return (
-                    <Grid.Col
-                      span={{ base: 12, md: 6, lg: subField.cols }}
-                      key={subField.name}
+        if (subField.type == 'select') {
+          return (
+            <Grid.Col
+              span={{ base: 12, md: 6, lg: subField.cols }}
+              key={subField.name}
+            >
+              <CtSelectInput
+                label={subField.label}
+                key={form.key(subField.name)}
+                {...form.getInputProps(subField.name)}
+                withAsterisk={subField.required}
+                data={subField.options}
+                readOnly={subField.readonly}
+                disabled={subField.disabled}
+                searchable
+                description={subField.description}
+              />
+            </Grid.Col>
+          )
+        }
+        if (subField.type == 'custom') {
+          return (
+            <Grid.Col
+              span={{ base: 12, lg: subField.cols }}
+              key={subField.name}
+            >
+              {subField.listItems}
+            </Grid.Col>
+          )
+        }
+        if (subField.type == 'phone') {
+          return (
+            <Grid.Col
+              span={{ base: 12, md: 6, lg: subField.cols }}
+              key={subField.name}
+            >
+              <CtPhoneInput
+                label={subField.label}
+                withAsterisk={subField.required}
+                value={
+                  (
+                    form.getValues() as unknown as Record<
+                      string,
+                      string | undefined
                     >
-                      <TamsSelectInput
-                        label={subField.label}
-                        key={form.key(subField.name)}
-                        {...form.getInputProps(subField.name)}
-                        withAsterisk={subField.required}
-                        data={subField.options}
-                        readOnly={subField.readonly}
-                        disabled={subField.disabled}
-                        searchable
-                      />
-                    </Grid.Col>
-                  )
+                  )[subField.name]
                 }
-                if (subField.type == 'rich-text') {
+                onChange={(value) =>
+                  form.setValues({
+                    [subField.name]: value,
+                  } as unknown as Partial<T>)
+                }
+                error={form.getInputProps(subField.name).error}
+              />
+            </Grid.Col>
+          )
+        }
+        if (subField.type == 'textarea') {
+          return (
+            <Grid.Col
+              span={{ base: 12, md: 6, lg: subField.cols }}
+              key={subField.name}
+            >
+              <CtTextArea
+                label={subField.label}
+                key={form.key(subField.name)}
+                {...form.getInputProps(subField.name)}
+                withAsterisk={subField.required}
+                placeholder={subField.placeholder}
+                description={subField.description}
+              />
+            </Grid.Col>
+          )
+        }
+        /*    if (subField.type == 'rich-text') {
                   const newValues = form.getValues() as unknown as Record<
                     string,
                     string
@@ -140,16 +197,6 @@ const CtPlainFormLayout = <T, TTransform = (values: T) => T>({
                           form.setFieldValue(subField.name, value as any)
                         }
                       />
-                    </Grid.Col>
-                  )
-                }
-                if (subField.type == 'list') {
-                  return (
-                    <Grid.Col
-                      span={{ base: 12, lg: subField.cols }}
-                      key={subField.name}
-                    >
-                      {subField.listItems}
                     </Grid.Col>
                   )
                 }
@@ -289,48 +336,6 @@ const CtPlainFormLayout = <T, TTransform = (values: T) => T>({
                         hidden={subField.hidden}
                         disabled={subField.disabled}
                         companysuffix={subField.suffix as string}
-                      />
-                    </Grid.Col>
-                  )
-                }
-                if (subField.type == 'phone') {
-                  return (
-                    <Grid.Col
-                      span={{ base: 12, md: 6, lg: subField.cols }}
-                      key={subField.name}
-                    >
-                      <TamsPhoneInput
-                        label={subField.label}
-                        withAsterisk={subField.required}
-                        value={
-                          (
-                            form.getValues() as unknown as Record<
-                              string,
-                              string | undefined
-                            >
-                          )[subField.name]
-                        }
-                        onChange={(value) =>
-                          form.setValues({
-                            [subField.name]: value,
-                          } as unknown as Partial<T>)
-                        }
-                        error={form.getInputProps(subField.name).error}
-                      />
-                    </Grid.Col>
-                  )
-                }
-                if (subField.type == 'textarea') {
-                  return (
-                    <Grid.Col
-                      span={{ base: 12, md: 6, lg: subField.cols }}
-                      key={subField.name}
-                    >
-                      <TamsTextArea
-                        label={subField.label}
-                        key={form.key(subField.name)}
-                        {...form.getInputProps(subField.name)}
-                        withAsterisk={subField.required}
                       />
                     </Grid.Col>
                   )
