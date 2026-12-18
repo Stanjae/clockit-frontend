@@ -7,11 +7,12 @@ import type {
 import { notifications } from '@mantine/notifications'
 import { getRouter } from '#/router'
 import { authClient } from './better-auth.config'
-// import { getErrorMessage } from '../utils'
+import { getErrorMessage } from '../utils'
 
 const api = axios.create({
-  baseURL: import.meta.env.VITE_BACKEND_URL,
+  baseURL: `${import.meta.env.VITE_CLOCKIT_API_URL}v1`,
   timeout: import.meta.env.VITE_HTTP_TIMEOUT || 200000,
+  withCredentials: true,
 })
 
 let count = 0
@@ -43,7 +44,7 @@ api.interceptors.response.use(
     if (error.response?.status !== 401) {
       notifications.show({
         title: 'Error',
-        message: '',
+        message: getErrorMessage(error),
         color: 'red',
       })
       return Promise.reject(error)

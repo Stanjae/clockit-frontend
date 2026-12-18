@@ -11,15 +11,22 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as onboardingPathlessLayoutRouteImport } from './routes/(onboarding)/_pathlessLayout'
+import { Route as AdminDashboardIndexRouteImport } from './routes/admin-dashboard/index'
 import { Route as AuthIndexRouteImport } from './routes/auth/index'
 import { Route as AuthPathlessLayoutRouteImport } from './routes/auth/_pathlessLayout'
 import { Route as onboardingPathlessLayoutGetStartedRouteImport } from './routes/(onboarding)/_pathlessLayout.get-started'
 import { Route as onboardingPathlessLayoutOrganizationsRouteImport } from './routes/(onboarding)/_pathlessLayout.organizations'
+import { Route as onboardingPathlessLayoutPricingRouteImport } from './routes/(onboarding)/_pathlessLayout.pricing'
+import { Route as AdminDashboardOrganizationIdIndexRouteImport } from './routes/admin-dashboard/$organizationId/index'
 import { Route as AuthPathlessLayoutEmailVerificationRouteImport } from './routes/auth/_pathlessLayout.email-verification'
 import { Route as AuthPathlessLayoutLoginRouteImport } from './routes/auth/_pathlessLayout.login'
 import { Route as AuthPathlessLayoutSignupRouteImport } from './routes/auth/_pathlessLayout.signup'
 import { Route as AuthPathlessLayoutVerifyStatusRouteImport } from './routes/auth/_pathlessLayout.verify-status'
-import { Route as onboardingPathlessLayoutOrganizationsNewRouteImport } from './routes/(onboarding)/_pathlessLayout.organizations.new'
+import { Route as onboardingPathlessLayoutOrganizationsEditRouteImport } from './routes/(onboarding)/_pathlessLayout.organizations_.edit'
+import { Route as onboardingPathlessLayoutOrganizationsNewRouteImport } from './routes/(onboarding)/_pathlessLayout.organizations_.new'
+import { Route as onboardingPathlessLayoutOrganizationsIdCheckoutRouteImport } from './routes/(onboarding)/_pathlessLayout.organizations_.$id.checkout'
+import { Route as onboardingPathlessLayoutOrganizationsIdSubscriptionsRouteImport } from './routes/(onboarding)/_pathlessLayout.organizations_.$id.subscriptions'
+import { Route as onboardingPathlessLayoutOrganizationsIdSubscriptionsSuccessRouteImport } from './routes/(onboarding)/_pathlessLayout.organizations_.$id.subscriptions_.success'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -31,6 +38,11 @@ const onboardingPathlessLayoutRoute =
     id: '/(onboarding)/_pathlessLayout',
     getParentRoute: () => rootRouteImport,
   } as any)
+const AdminDashboardIndexRoute = AdminDashboardIndexRouteImport.update({
+  id: '/admin-dashboard/',
+  path: '/admin-dashboard/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthIndexRoute = AuthIndexRouteImport.update({
   id: '/auth/',
   path: '/auth/',
@@ -52,6 +64,18 @@ const onboardingPathlessLayoutOrganizationsRoute =
     id: '/organizations',
     path: '/organizations',
     getParentRoute: () => onboardingPathlessLayoutRoute,
+  } as any)
+const onboardingPathlessLayoutPricingRoute =
+  onboardingPathlessLayoutPricingRouteImport.update({
+    id: '/pricing',
+    path: '/pricing',
+    getParentRoute: () => onboardingPathlessLayoutRoute,
+  } as any)
+const AdminDashboardOrganizationIdIndexRoute =
+  AdminDashboardOrganizationIdIndexRouteImport.update({
+    id: '/admin-dashboard/$organizationId/',
+    path: '/admin-dashboard/$organizationId/',
+    getParentRoute: () => rootRouteImport,
   } as any)
 const AuthPathlessLayoutEmailVerificationRoute =
   AuthPathlessLayoutEmailVerificationRouteImport.update({
@@ -76,94 +100,164 @@ const AuthPathlessLayoutVerifyStatusRoute =
     path: '/verify-status',
     getParentRoute: () => AuthPathlessLayoutRoute,
   } as any)
+const onboardingPathlessLayoutOrganizationsEditRoute =
+  onboardingPathlessLayoutOrganizationsEditRouteImport.update({
+    id: '/organizations_/edit',
+    path: '/organizations/edit',
+    getParentRoute: () => onboardingPathlessLayoutRoute,
+  } as any)
 const onboardingPathlessLayoutOrganizationsNewRoute =
   onboardingPathlessLayoutOrganizationsNewRouteImport.update({
-    id: '/new',
-    path: '/new',
-    getParentRoute: () => onboardingPathlessLayoutOrganizationsRoute,
+    id: '/organizations_/new',
+    path: '/organizations/new',
+    getParentRoute: () => onboardingPathlessLayoutRoute,
   } as any)
+const onboardingPathlessLayoutOrganizationsIdCheckoutRoute =
+  onboardingPathlessLayoutOrganizationsIdCheckoutRouteImport.update({
+    id: '/organizations_/$id/checkout',
+    path: '/organizations/$id/checkout',
+    getParentRoute: () => onboardingPathlessLayoutRoute,
+  } as any)
+const onboardingPathlessLayoutOrganizationsIdSubscriptionsRoute =
+  onboardingPathlessLayoutOrganizationsIdSubscriptionsRouteImport.update({
+    id: '/organizations_/$id/subscriptions',
+    path: '/organizations/$id/subscriptions',
+    getParentRoute: () => onboardingPathlessLayoutRoute,
+  } as any)
+const onboardingPathlessLayoutOrganizationsIdSubscriptionsSuccessRoute =
+  onboardingPathlessLayoutOrganizationsIdSubscriptionsSuccessRouteImport.update(
+    {
+      id: '/organizations_/$id/subscriptions_/success',
+      path: '/organizations/$id/subscriptions/success',
+      getParentRoute: () => onboardingPathlessLayoutRoute,
+    } as any,
+  )
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthPathlessLayoutRouteWithChildren
+  '/admin-dashboard/': typeof AdminDashboardIndexRoute
   '/auth/': typeof AuthIndexRoute
   '/get-started': typeof onboardingPathlessLayoutGetStartedRoute
-  '/organizations': typeof onboardingPathlessLayoutOrganizationsRouteWithChildren
+  '/organizations': typeof onboardingPathlessLayoutOrganizationsRoute
+  '/pricing': typeof onboardingPathlessLayoutPricingRoute
   '/auth/email-verification': typeof AuthPathlessLayoutEmailVerificationRoute
   '/auth/login': typeof AuthPathlessLayoutLoginRoute
   '/auth/signup': typeof AuthPathlessLayoutSignupRoute
   '/auth/verify-status': typeof AuthPathlessLayoutVerifyStatusRoute
+  '/admin-dashboard/$organizationId/': typeof AdminDashboardOrganizationIdIndexRoute
+  '/organizations/edit': typeof onboardingPathlessLayoutOrganizationsEditRoute
   '/organizations/new': typeof onboardingPathlessLayoutOrganizationsNewRoute
+  '/organizations/$id/checkout': typeof onboardingPathlessLayoutOrganizationsIdCheckoutRoute
+  '/organizations/$id/subscriptions': typeof onboardingPathlessLayoutOrganizationsIdSubscriptionsRoute
+  '/organizations/$id/subscriptions/success': typeof onboardingPathlessLayoutOrganizationsIdSubscriptionsSuccessRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthIndexRoute
+  '/admin-dashboard': typeof AdminDashboardIndexRoute
   '/get-started': typeof onboardingPathlessLayoutGetStartedRoute
-  '/organizations': typeof onboardingPathlessLayoutOrganizationsRouteWithChildren
+  '/organizations': typeof onboardingPathlessLayoutOrganizationsRoute
+  '/pricing': typeof onboardingPathlessLayoutPricingRoute
   '/auth/email-verification': typeof AuthPathlessLayoutEmailVerificationRoute
   '/auth/login': typeof AuthPathlessLayoutLoginRoute
   '/auth/signup': typeof AuthPathlessLayoutSignupRoute
   '/auth/verify-status': typeof AuthPathlessLayoutVerifyStatusRoute
+  '/admin-dashboard/$organizationId': typeof AdminDashboardOrganizationIdIndexRoute
+  '/organizations/edit': typeof onboardingPathlessLayoutOrganizationsEditRoute
   '/organizations/new': typeof onboardingPathlessLayoutOrganizationsNewRoute
+  '/organizations/$id/checkout': typeof onboardingPathlessLayoutOrganizationsIdCheckoutRoute
+  '/organizations/$id/subscriptions': typeof onboardingPathlessLayoutOrganizationsIdSubscriptionsRoute
+  '/organizations/$id/subscriptions/success': typeof onboardingPathlessLayoutOrganizationsIdSubscriptionsSuccessRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/(onboarding)/_pathlessLayout': typeof onboardingPathlessLayoutRouteWithChildren
   '/auth/_pathlessLayout': typeof AuthPathlessLayoutRouteWithChildren
+  '/admin-dashboard/': typeof AdminDashboardIndexRoute
   '/auth/': typeof AuthIndexRoute
   '/(onboarding)/_pathlessLayout/get-started': typeof onboardingPathlessLayoutGetStartedRoute
-  '/(onboarding)/_pathlessLayout/organizations': typeof onboardingPathlessLayoutOrganizationsRouteWithChildren
+  '/(onboarding)/_pathlessLayout/organizations': typeof onboardingPathlessLayoutOrganizationsRoute
+  '/(onboarding)/_pathlessLayout/pricing': typeof onboardingPathlessLayoutPricingRoute
   '/auth/_pathlessLayout/email-verification': typeof AuthPathlessLayoutEmailVerificationRoute
   '/auth/_pathlessLayout/login': typeof AuthPathlessLayoutLoginRoute
   '/auth/_pathlessLayout/signup': typeof AuthPathlessLayoutSignupRoute
   '/auth/_pathlessLayout/verify-status': typeof AuthPathlessLayoutVerifyStatusRoute
-  '/(onboarding)/_pathlessLayout/organizations/new': typeof onboardingPathlessLayoutOrganizationsNewRoute
+  '/admin-dashboard/$organizationId/': typeof AdminDashboardOrganizationIdIndexRoute
+  '/(onboarding)/_pathlessLayout/organizations_/edit': typeof onboardingPathlessLayoutOrganizationsEditRoute
+  '/(onboarding)/_pathlessLayout/organizations_/new': typeof onboardingPathlessLayoutOrganizationsNewRoute
+  '/(onboarding)/_pathlessLayout/organizations_/$id/checkout': typeof onboardingPathlessLayoutOrganizationsIdCheckoutRoute
+  '/(onboarding)/_pathlessLayout/organizations_/$id/subscriptions': typeof onboardingPathlessLayoutOrganizationsIdSubscriptionsRoute
+  '/(onboarding)/_pathlessLayout/organizations_/$id/subscriptions_/success': typeof onboardingPathlessLayoutOrganizationsIdSubscriptionsSuccessRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/auth'
+    | '/admin-dashboard/'
     | '/auth/'
     | '/get-started'
     | '/organizations'
+    | '/pricing'
     | '/auth/email-verification'
     | '/auth/login'
     | '/auth/signup'
     | '/auth/verify-status'
+    | '/admin-dashboard/$organizationId/'
+    | '/organizations/edit'
     | '/organizations/new'
+    | '/organizations/$id/checkout'
+    | '/organizations/$id/subscriptions'
+    | '/organizations/$id/subscriptions/success'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/auth'
+    | '/admin-dashboard'
     | '/get-started'
     | '/organizations'
+    | '/pricing'
     | '/auth/email-verification'
     | '/auth/login'
     | '/auth/signup'
     | '/auth/verify-status'
+    | '/admin-dashboard/$organizationId'
+    | '/organizations/edit'
     | '/organizations/new'
+    | '/organizations/$id/checkout'
+    | '/organizations/$id/subscriptions'
+    | '/organizations/$id/subscriptions/success'
   id:
     | '__root__'
     | '/'
     | '/(onboarding)/_pathlessLayout'
     | '/auth/_pathlessLayout'
+    | '/admin-dashboard/'
     | '/auth/'
     | '/(onboarding)/_pathlessLayout/get-started'
     | '/(onboarding)/_pathlessLayout/organizations'
+    | '/(onboarding)/_pathlessLayout/pricing'
     | '/auth/_pathlessLayout/email-verification'
     | '/auth/_pathlessLayout/login'
     | '/auth/_pathlessLayout/signup'
     | '/auth/_pathlessLayout/verify-status'
-    | '/(onboarding)/_pathlessLayout/organizations/new'
+    | '/admin-dashboard/$organizationId/'
+    | '/(onboarding)/_pathlessLayout/organizations_/edit'
+    | '/(onboarding)/_pathlessLayout/organizations_/new'
+    | '/(onboarding)/_pathlessLayout/organizations_/$id/checkout'
+    | '/(onboarding)/_pathlessLayout/organizations_/$id/subscriptions'
+    | '/(onboarding)/_pathlessLayout/organizations_/$id/subscriptions_/success'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   onboardingPathlessLayoutRoute: typeof onboardingPathlessLayoutRouteWithChildren
   AuthPathlessLayoutRoute: typeof AuthPathlessLayoutRouteWithChildren
+  AdminDashboardIndexRoute: typeof AdminDashboardIndexRoute
   AuthIndexRoute: typeof AuthIndexRoute
+  AdminDashboardOrganizationIdIndexRoute: typeof AdminDashboardOrganizationIdIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -180,6 +274,13 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof onboardingPathlessLayoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin-dashboard/': {
+      id: '/admin-dashboard/'
+      path: '/admin-dashboard'
+      fullPath: '/admin-dashboard/'
+      preLoaderRoute: typeof AdminDashboardIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth/': {
@@ -210,6 +311,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof onboardingPathlessLayoutOrganizationsRouteImport
       parentRoute: typeof onboardingPathlessLayoutRoute
     }
+    '/(onboarding)/_pathlessLayout/pricing': {
+      id: '/(onboarding)/_pathlessLayout/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof onboardingPathlessLayoutPricingRouteImport
+      parentRoute: typeof onboardingPathlessLayoutRoute
+    }
+    '/admin-dashboard/$organizationId/': {
+      id: '/admin-dashboard/$organizationId/'
+      path: '/admin-dashboard/$organizationId'
+      fullPath: '/admin-dashboard/$organizationId/'
+      preLoaderRoute: typeof AdminDashboardOrganizationIdIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/auth/_pathlessLayout/email-verification': {
       id: '/auth/_pathlessLayout/email-verification'
       path: '/email-verification'
@@ -238,34 +353,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthPathlessLayoutVerifyStatusRouteImport
       parentRoute: typeof AuthPathlessLayoutRoute
     }
-    '/(onboarding)/_pathlessLayout/organizations/new': {
-      id: '/(onboarding)/_pathlessLayout/organizations/new'
-      path: '/new'
+    '/(onboarding)/_pathlessLayout/organizations_/edit': {
+      id: '/(onboarding)/_pathlessLayout/organizations_/edit'
+      path: '/organizations/edit'
+      fullPath: '/organizations/edit'
+      preLoaderRoute: typeof onboardingPathlessLayoutOrganizationsEditRouteImport
+      parentRoute: typeof onboardingPathlessLayoutRoute
+    }
+    '/(onboarding)/_pathlessLayout/organizations_/new': {
+      id: '/(onboarding)/_pathlessLayout/organizations_/new'
+      path: '/organizations/new'
       fullPath: '/organizations/new'
       preLoaderRoute: typeof onboardingPathlessLayoutOrganizationsNewRouteImport
-      parentRoute: typeof onboardingPathlessLayoutOrganizationsRoute
+      parentRoute: typeof onboardingPathlessLayoutRoute
+    }
+    '/(onboarding)/_pathlessLayout/organizations_/$id/checkout': {
+      id: '/(onboarding)/_pathlessLayout/organizations_/$id/checkout'
+      path: '/organizations/$id/checkout'
+      fullPath: '/organizations/$id/checkout'
+      preLoaderRoute: typeof onboardingPathlessLayoutOrganizationsIdCheckoutRouteImport
+      parentRoute: typeof onboardingPathlessLayoutRoute
+    }
+    '/(onboarding)/_pathlessLayout/organizations_/$id/subscriptions': {
+      id: '/(onboarding)/_pathlessLayout/organizations_/$id/subscriptions'
+      path: '/organizations/$id/subscriptions'
+      fullPath: '/organizations/$id/subscriptions'
+      preLoaderRoute: typeof onboardingPathlessLayoutOrganizationsIdSubscriptionsRouteImport
+      parentRoute: typeof onboardingPathlessLayoutRoute
+    }
+    '/(onboarding)/_pathlessLayout/organizations_/$id/subscriptions_/success': {
+      id: '/(onboarding)/_pathlessLayout/organizations_/$id/subscriptions_/success'
+      path: '/organizations/$id/subscriptions/success'
+      fullPath: '/organizations/$id/subscriptions/success'
+      preLoaderRoute: typeof onboardingPathlessLayoutOrganizationsIdSubscriptionsSuccessRouteImport
+      parentRoute: typeof onboardingPathlessLayoutRoute
     }
   }
 }
 
-interface onboardingPathlessLayoutOrganizationsRouteChildren {
-  onboardingPathlessLayoutOrganizationsNewRoute: typeof onboardingPathlessLayoutOrganizationsNewRoute
-}
-
-const onboardingPathlessLayoutOrganizationsRouteChildren: onboardingPathlessLayoutOrganizationsRouteChildren =
-  {
-    onboardingPathlessLayoutOrganizationsNewRoute:
-      onboardingPathlessLayoutOrganizationsNewRoute,
-  }
-
-const onboardingPathlessLayoutOrganizationsRouteWithChildren =
-  onboardingPathlessLayoutOrganizationsRoute._addFileChildren(
-    onboardingPathlessLayoutOrganizationsRouteChildren,
-  )
-
 interface onboardingPathlessLayoutRouteChildren {
   onboardingPathlessLayoutGetStartedRoute: typeof onboardingPathlessLayoutGetStartedRoute
-  onboardingPathlessLayoutOrganizationsRoute: typeof onboardingPathlessLayoutOrganizationsRouteWithChildren
+  onboardingPathlessLayoutOrganizationsRoute: typeof onboardingPathlessLayoutOrganizationsRoute
+  onboardingPathlessLayoutPricingRoute: typeof onboardingPathlessLayoutPricingRoute
+  onboardingPathlessLayoutOrganizationsEditRoute: typeof onboardingPathlessLayoutOrganizationsEditRoute
+  onboardingPathlessLayoutOrganizationsNewRoute: typeof onboardingPathlessLayoutOrganizationsNewRoute
+  onboardingPathlessLayoutOrganizationsIdCheckoutRoute: typeof onboardingPathlessLayoutOrganizationsIdCheckoutRoute
+  onboardingPathlessLayoutOrganizationsIdSubscriptionsRoute: typeof onboardingPathlessLayoutOrganizationsIdSubscriptionsRoute
+  onboardingPathlessLayoutOrganizationsIdSubscriptionsSuccessRoute: typeof onboardingPathlessLayoutOrganizationsIdSubscriptionsSuccessRoute
 }
 
 const onboardingPathlessLayoutRouteChildren: onboardingPathlessLayoutRouteChildren =
@@ -273,7 +407,18 @@ const onboardingPathlessLayoutRouteChildren: onboardingPathlessLayoutRouteChildr
     onboardingPathlessLayoutGetStartedRoute:
       onboardingPathlessLayoutGetStartedRoute,
     onboardingPathlessLayoutOrganizationsRoute:
-      onboardingPathlessLayoutOrganizationsRouteWithChildren,
+      onboardingPathlessLayoutOrganizationsRoute,
+    onboardingPathlessLayoutPricingRoute: onboardingPathlessLayoutPricingRoute,
+    onboardingPathlessLayoutOrganizationsEditRoute:
+      onboardingPathlessLayoutOrganizationsEditRoute,
+    onboardingPathlessLayoutOrganizationsNewRoute:
+      onboardingPathlessLayoutOrganizationsNewRoute,
+    onboardingPathlessLayoutOrganizationsIdCheckoutRoute:
+      onboardingPathlessLayoutOrganizationsIdCheckoutRoute,
+    onboardingPathlessLayoutOrganizationsIdSubscriptionsRoute:
+      onboardingPathlessLayoutOrganizationsIdSubscriptionsRoute,
+    onboardingPathlessLayoutOrganizationsIdSubscriptionsSuccessRoute:
+      onboardingPathlessLayoutOrganizationsIdSubscriptionsSuccessRoute,
   }
 
 const onboardingPathlessLayoutRouteWithChildren =
@@ -303,7 +448,10 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   onboardingPathlessLayoutRoute: onboardingPathlessLayoutRouteWithChildren,
   AuthPathlessLayoutRoute: AuthPathlessLayoutRouteWithChildren,
+  AdminDashboardIndexRoute: AdminDashboardIndexRoute,
   AuthIndexRoute: AuthIndexRoute,
+  AdminDashboardOrganizationIdIndexRoute:
+    AdminDashboardOrganizationIdIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

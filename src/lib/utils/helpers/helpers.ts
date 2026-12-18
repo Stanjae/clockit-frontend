@@ -1,3 +1,19 @@
+import type { AxiosError } from "axios"
+import dayjs from 'dayjs'
+import utc from 'dayjs/plugin/utc'
+import timezone from 'dayjs/plugin/timezone'
+import RelativeTime from 'dayjs/plugin/relativeTime'
+
+
+dayjs.extend(utc)
+dayjs.extend(timezone)
+dayjs.extend(RelativeTime)
+const userTz = Intl.DateTimeFormat().resolvedOptions().timeZone
+
+export const newDayjs = (date?: string | Date) => dayjs(date).tz(userTz)
+
+export const newDayjsWithTimezone = (timezone:string, date?: string | Date) => dayjs(date).tz(timezone)
+
 export const getStatusColor = (status: string) => {
   switch (status?.toLowerCase()) {
     case 'active':
@@ -69,3 +85,38 @@ export const documentHelper = ({
     },
   ],
 })
+
+export const getErrorMessage = (error: any): string => {
+  const errorMessage =
+    (error as AxiosError<{ message: string }>)?.response?.data?.message ??
+    (error as Error).message
+  return errorMessage
+}
+
+const parseCurrencyAmount = (amount: string): number | null => {
+  const value = amount.trim()
+  if (!/^[+-]?(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d+)?$/.test(value)) {
+    return null
+  }
+  const parsed = Number(value.replace(/,/g, ''))
+  return Number.isFinite(parsed) ? parsed : null
+}
+
+const formatValue = (value: string | number | null | undefined) =>
+  value === null || value === undefined || value === ''
+    ? 'Not provided'
+    : String(value)
+
+export const formatCurrency = (
+  amount: string,
+  currency: 'NGN' | 'USD' = 'NGN',
+  displayStyle: 'narrowSymbol' | 'symbol' | 'code' = 'narrowSymbol',
+): string => {
+  const value = parseCurrencyAmount(amount)
+  if (value === null) return formatValue(amount)
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency,
+    currencyDisplay: displayStyle,
+  }).format(value)
+}

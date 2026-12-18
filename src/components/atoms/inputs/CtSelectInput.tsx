@@ -2,7 +2,7 @@ import { Select } from "@mantine/core"
 
 type Props = Select.Props
 
-const TamsSelectInput = (props: Props) => {
+const CtSelectInput = (props: Props) => {
   return (
     <Select
       {...props}
@@ -10,4 +10,4 @@ const TamsSelectInput = (props: Props) => {
   )
 }
 
-export default TamsSelectInput
+export default CtSelectInput

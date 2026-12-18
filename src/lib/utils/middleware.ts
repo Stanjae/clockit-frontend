@@ -1,4 +1,4 @@
-import { authClient } from '../config'
+import { authClient } from '../config/better-auth.config'
 import { redirect } from '@tanstack/react-router'
 
 export const handleAuthMiddleware = async () => {
